@@ -12,7 +12,7 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        chain: { type: 'string', enum: CHAINS, description: 'cu | emart24 | seven' },
+        chain: { type: 'string', enum: CHAINS, description: 'cu | emart24 | seven | gs25 (gs25는 로그인 세션 필요)' },
         keyword: { type: 'string', description: '상품 키워드' },
       },
       required: ['chain', 'keyword'],
@@ -20,7 +20,7 @@ const TOOLS = [
   },
   {
     name: 'cvs_stock_scan',
-    description: '특정 상품의 재고가 있는 편의점 점포를 지역별로 스캔합니다. CU는 격자 스캔이라 느립니다(지역당 수백~수천 회 호출).',
+    description: '특정 상품의 재고가 있는 편의점 점포를 지역별로 스캔합니다. CU/GS25는 좌표 스캔이라 느립니다. GS25는 scripts/gs25-login.mjs로 발급한 세션이 필요합니다.',
     inputSchema: {
       type: 'object',
       properties: {
