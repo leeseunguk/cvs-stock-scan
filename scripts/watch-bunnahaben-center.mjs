@@ -11,7 +11,7 @@
 // 알림: Apps Script 웹앱 → lsu1080@gmail.com (URL은 ~/.cvs-stock/mail-url.txt)
 // 사용: node scripts/watch-bunnahaben-center.mjs
 //   WATCH_INTERVAL_MS    CU 폴링 주기 (기본 60000)
-//   WATCH_E24_INTERVAL_MS E24 스캔 주기 (기본 600000, 0=끔)
+//   WATCH_E24_INTERVAL_MS E24 점포스캔 주기 (기본 0=끔, 점포재고 불필요 시 그대로)
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -27,7 +27,7 @@ const MAIL_URL =
     : '');
 const TO = 'lsu1080@gmail.com';
 const POLL_MS = Number(process.env.WATCH_INTERVAL_MS ?? 60_000);
-const E24_INTERVAL_MS = Number(process.env.WATCH_E24_INTERVAL_MS ?? 600_000);
+const E24_INTERVAL_MS = Number(process.env.WATCH_E24_INTERVAL_MS ?? 0);
 const STATE_FILE = join(STATE_DIR, 'watch-center-state.json');
 const STORE_CACHE = join(STATE_DIR, 'e24-stores.json');
 const LOG_FILE = join(STATE_DIR, 'watch-center.log');
