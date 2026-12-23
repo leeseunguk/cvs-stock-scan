@@ -167,7 +167,8 @@ async function poll() {
   return found.length;
 }
 
-log(`감시 시작: "${KEYWORD}" CS/캐스크 계열, ${Math.round(POLL_MS / 60000)}분 간격, 수신 ${TO}`);
+const intervalTxt = POLL_MS % 60000 === 0 ? `${POLL_MS / 60000}분` : `${Math.round(POLL_MS / 1000)}초`;
+log(`감시 시작: "${KEYWORD}" CS/캐스크 계열, ${intervalTxt} 간격, 수신 ${TO}`);
 for (;;) {
   try {
     await poll();
